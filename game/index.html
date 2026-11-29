@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinderfall Sluice — wrecking-yard physics foundry</title>
+  <meta name="description" content="A hand-built physics sandbox of ropes, chains, motors, magnets, water, fire and collapsing structures.">
+  <link rel="stylesheet" href="./css/foundry.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Cinderfall Sluice physics sandbox"></canvas>
+
+  <div id="hud" aria-hidden="false">
+    <header id="topbar" class="plate">
+      <div class="brand-lockup">
+        <div class="brand-mark">CS</div>
+        <div>
+          <h1>CINDERFALL SLUICE</h1>
+          <p>a wrecking-yard physics foundry</p>
+        </div>
+      </div>
+      <div class="scene-status">
+        <span class="eyebrow">active proving ground</span>
+        <strong id="scene-title">Counterweight Crane</strong>
+        <small id="scene-brief">Swing the chained breaker into the crown-glass warehouse.</small>
+      </div>
+      <div class="sim-controls">
+        <button id="pause-button" type="button">HOLD</button>
+        <button id="step-button" type="button">STEP</button>
+        <button id="speed-button" type="button">1×</button>
+        <button id="reset-button" type="button">RESET</button>
+        <button id="mute-button" type="button">SOUND ON</button>
+      </div>
+    </header>
+
+    <nav id="scene-dock" class="plate" aria-label="proving ground gallery">
+      <div class="dock-heading">
+        <span class="eyebrow">gallery</span>
+        <strong>6 proving grounds</strong>
+      </div>
+      <div id="scene-rail"></div>
+    </nav>
+
+    <aside id="tool-panel" class="plate" aria-label="build and spawn toolbar">
+      <div class="panel-heading">
+        <span class="eyebrow">yard stock</span>
+        <strong>23 working parts</strong>
+      </div>
+      <div id="tool-categories"></div>
+    </aside>
+
+    <aside id="inspector" class="plate" aria-label="material inspector">
+      <div class="panel-heading">
+        <span class="eyebrow">selected part</span>
+        <strong id="inspector-title">Kiln-oak beam</strong>
+      </div>
+      <p id="inspector-behavior">burns, flexes, carries moderate load</p>
+      <ul id="inspector-stats" class="material-stats"></ul>
+      <div class="simulation-ledger">
+        <span class="eyebrow">simulation</span>
+        <dl>
+          <div><dt>bodies</dt><dd id="stat-bodies">0</dd></div>
+          <div><dt>joints</dt><dd id="stat-joints">0</dd></div>
+          <div><dt>particles</dt><dd id="stat-particles">0</dd></div>
+          <div><dt>fractures</dt><dd id="stat-fractures">0</dd></div>
+          <div><dt>snapped lines</dt><dd id="stat-snaps">0</dd></div>
+          <div><dt>steam flashes</dt><dd id="stat-steam">0</dd></div>
+          <div><dt>yard time</dt><dd id="stat-time">0.0s</dd></div>
+        </dl>
+      </div>
+      <section id="contract-card" class="expanded" aria-label="active contracts">
+        <button id="ledger-button" type="button" class="contract-heading">
+          <span class="eyebrow">contract ledger</span>
+          <strong><span id="contract-scene-count">0/2</span> active · <span id="ledger-total">0 seals</span></strong>
+        </button>
+        <div id="contract-rows"></div>
+      </section>
+    </aside>
+
+    <footer id="control-strip" class="plate">
+      <span><b>drag</b> place / link</span>
+      <span><b>shift</b> snap</span>
+      <span><b>wheel</b> rotate</span>
+      <span><b>alt+wheel</b> zoom</span>
+      <span><b>arrows</b> pan</span>
+      <span><b>space</b> hold</span>
+      <span><b>double-click</b> arm machines</span>
+      <span id="fps-readout">60 fps</span>
+    </footer>
+
+    <div id="toast-layer" aria-live="polite"></div>
+  </div>
+
+  <div id="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-plate">
+      <div class="intro-stamp">est. 1911 · reclaimed tidal foundry</div>
+      <h2 id="intro-title">CINDERFALL SLUICE</h2>
+      <p class="intro-subtitle">23 working parts · 6 proving grounds · 12 contracts</p>
+      <p class="intro-copy">The old tidal foundry is now a public breaking-yard. Rig ropes, chains, pistons, wheels, magnets, rockets, water and flame. Build a machine, overload it, read the failure, and build it better.</p>
+      <div class="intro-rules">
+        <span>cables attach near endpoints</span>
+        <span>water cools and floats</span>
+        <span>fire climbs oak and oil</span>
+        <span>strain snaps rope and chain</span>
+      </div>
+      <button id="intro-enter" type="button">ENTER THE YARD</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
